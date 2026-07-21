@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata Sihir Diri</title>
+    <!-- Menggunakan Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Google untuk efek magis -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --magic-purple: #9d4edd;
+            --magic-blue: #4cc9f0;
+            --dark-bg: #0b090a;
+            --text-light: #e0e1dd;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            /* Efek bintang di background */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(157, 78, 221, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(76, 201, 240, 0.1) 0%, transparent 50%);
+        }
+
+        h1, h2, h3, .magic-text {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Container Kartu Biodata */
+        .magic-card {
+            background: rgba(22, 26, 29, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.2), 
+                        inset 0 0 15px rgba(76, 201, 240, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animasi cahaya berputar pada border kartu */
+        .magic-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, var(--magic-purple), var(--magic-blue), transparent);
+            animation: rotate 6s linear infinite;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        .magic-card::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            background: rgba(11, 9, 10, 0.95);
+            border-radius: inherit;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Foto Profil */
+        .profile-pic-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--magic-purple);
+            box-shadow: 0 0 15px var(--magic-purple);
+            transition: all 0.5s ease;
+        }
+
+        .profile-pic-container:hover .profile-pic {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--magic-blue);
+            border-color: var(--magic-blue);
+        }
+
+        /* Teks yang menyala */
+        .glow-text {
+            text-shadow: 0 0 10px var(--magic-purple), 0 0 20px var(--magic-purple);
+            animation: pulsate 2s infinite alternate;
+        }
+
+        @keyframes pulsate {
+            0% { text-shadow: 0 0 5px var(--magic-purple); }
+            100% { text-shadow: 0 0 20px var(--magic-purple), 0 0 30px var(--magic-blue); }
+        }
+
+        /* Partikel debu sihir */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fff, 0 0 20px var(--magic-blue);
+            animation: float 3s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { transform: translateY(-20px) scale(1.5); opacity: 1; }
+        }
+
+        /* Animasi masuk */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* Item Info */
+        .info-item {
+            border-bottom: 1px solid rgba(157, 78, 221, 0.2);
+            transition: all 0.3s;
+        }
+        .info-item:hover {
+            background: rgba(157, 78, 221, 0.1);
+            padding-left: 10px;
+            border-left: 3px solid var(--magic-blue);
+        }
+
+        /* Ikon sihir kustom (SVG) */
+        .magic-icon {
+            fill: var(--magic-blue);
+            filter: drop-shadow(0 0 5px var(--magic-blue));
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-8">
+
+    <main class="magic-card w-full max-w-4xl rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row gap-8 relative z-10 fade-in-up">
+        
+        <!-- Wadah untuk partikel interaktif -->
+        <div id="particles-container" class="absolute inset-0 overflow-hidden pointer-events-none rounded-2xl z-0"></div>
+
+        <!-- Kolom Kiri: Foto dan Info Singkat -->
+        <section class="w-full md:w-1/3 flex flex-col items-center text-center relative z-10">
+            <div class="profile-pic-container mb-6 fade-in-up delay-1">
+                <!-- Foto Placeholder, silakan ganti src dengan URL foto asli Anda -->
+                <img src="https://cdn.kibrispdr.org/data/1116/orang-sedang-membaca-buku-0.jpg" alt="Foto Profil" class="profile-pic">
+                
+                <!-- Hiasan bintang pada foto -->
+                <svg class="absolute -top-4 -right-4 w-8 h-8 magic-icon animate-spin-slow" viewBox="0 0 24 24" style="animation-duration: 4s;">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                </svg>
+            </div>
+
+            <h1 class="text-3xl font-bold glow-text mb-2 fade-in-up delay-1 text-purple-300">Fatma Ameliyani Kunzilal</h1>
+            <p class="text-sm text-blue-300 tracking-widest uppercase mb-6 fade-in-up delay-1">Penyihir Pemula / Penjelajah Dunia</p>
+
+            <div class="w-full text-left space-y-4 fade-in-up delay-2">
+                <div class="info-item py-2 flex items-center gap-3">
+                    <span class="text-purple-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    </span>
+                    <div>
+                        <p class="text-xs text-gray-400">Jenis Kelamin</p>
+                        <p class="font-semibold text-gray-200"> Perempuan</p> <!-- Edit di sini -->
+                    </div>
+                </div>
+
+                <div class="info-item py-2 flex items-center gap-3">
+                    <span class="text-purple-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </span>
+                    <div>
+                        <p class="text-xs text-gray-400">Alamat</p>
+                        <p class="font-semibold text-gray-200">Cangkiran Gunung Pati</p> <!-- Edit di sini -->
+                    </div>
+                </div>
+
+                <div class="info-item py-2 flex items-center gap-3">
+                    <span class="text-purple-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </span>
+                    <div>
+                        <p class="text-xs text-gray-400">Hobi</p>
+                        <p class="font-semibold text-gray-200">Membaca Buku  & Dongeng</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="w-full md:w-2/3 flex flex-col justify-center relative z-10 fade-in-up delay-3">
+            
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 text-purple-300 border-b border-purple-800 pb-2 flex items-center gap-2">
+                    <svg class="w-6 h-6 magic-icon" viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,19.93C7.05,19.43 4,16.05 4,12C4,7.95 7.05,4.57 11,4.07V19.93M13,4.07C16.95,4.57 20,7.95 20,12C20,16.05 16.95,19.43 13,19.93V4.07Z" /></svg>
+                    Kisah Tentang Saya
+                </h2>
+                <div class="text-gray-300 leading-relaxed text-sm sm:text-base space-y-4">
+                    <p>
+                        Salam kenal! Saya adalah seorang pencari ilmu yang sangat gemar tenggelam dalam lautan kata-kata. Hobi membaca bagi saya bukanlah sekadar mengisi waktu luang, melainkan seperti merapalkan mantra yang membawa saya berteleportasi ke berbagai dunia dan masa. 
+                    </p>
+                    <p>
+                        Setiap halaman buku yang saya buka adalah gerbang menuju petualangan baru, dari kisah fiksi magis hingga pengetahuan nyata yang memperluas cakrawala berpikir. Saya percaya bahwa setiap buku menyimpan secercah sihir yang bisa merubah cara pandang kita.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Kelebihan -->
+                <div class="bg-gray-900/50 p-5 rounded-xl border border-blue-500/30 hover:border-blue-500/60 transition-colors">
+                    <h3 class="text-lg font-semibold text-blue-300 mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Kekuatan (Kelebihan)
+                    </h3>
+                    <ul class="text-sm text-gray-300 space-y-2 list-disc list-inside marker:text-blue-500">
+                        <li>Imajinasi Tinggi: Suka merangkai ide baru dari bacaan.</li>
+                        <li>Fokus Terselubung: Mampu berkonsentrasi penuh saat tenggelam dalam sebuah buku atau tugas.</li>
+                        <li>Pendengar Baik: Mampu menyerap cerita orang lain seperti menyerap isi buku.</li>
+                    </ul>
+                </div>
+
+                <!-- Kekurangan -->
+                <div class="bg-gray-900/50 p-5 rounded-xl border border-purple-500/30 hover:border-purple-500/60 transition-colors">
+                    <h3 class="text-lg font-semibold text-purple-300 mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.618 5.984A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016zM12 9v2m0 4h.01"></path></svg>
+                        Kelemahan (Kekurangan)
+                    </h3>
+                    <ul class="text-sm text-gray-300 space-y-2 list-disc list-inside marker:text-purple-500">
+                        <li>Sering Lupa Waktu: Terkadang terlalu asyik membaca hingga melupakan jam.</li>
+                        <li>Kutu Buku Introvert: Butuh energi lebih untuk berada di keramaian besar.</li>
+                        <li>Perfeksionis Pemula: Kadang terlalu lama memikirkan detail sebelum bertindak.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        // Fungsi untuk membuat efek partikel sihir yang mengikuti kursor di dalam kartu
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.querySelector('.magic-card');
+            const particlesContainer = document.getElementById('particles-container');
+
+            // Membuat partikel statis yang melayang
+            function createFloatingParticle() {
+                const particle = document.createElement('div');
+                particle.classList.add('sparkle');
+                
+                // Posisi acak
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                
+                // Ukuran acak
+                const size = Math.random() * 3 + 1;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Durasi animasi acak
+                particle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                
+                particlesContainer.appendChild(particle);
+
+                // Hapus partikel setelah animasi selesai dan buat yang baru
+                setTimeout(() => {
+                    particle.remove();
+                    createFloatingParticle();
+                }, 4000);
+            }
+
+            // Inisialisasi beberapa partikel
+            for(let i = 0; i < 15; i++) {
+                setTimeout(createFloatingParticle, Math.random() * 2000);
+            }
+
+            // Efek partikel saat mouse bergerak di atas kartu
+            card.addEventListener('mousemove', function(e) {
+                // Jangan buat terlalu banyak (throttle sederhana)
+                if(Math.random() > 0.3) return;
+
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                
+                // Warna acak antara ungu dan biru
+                const isPurple = Math.random() > 0.5;
+                sparkle.style.boxShadow = isPurple 
+                    ? '0 0 10px #fff, 0 0 20px #9d4edd' 
+                    : '0 0 10px #fff, 0 0 20px #4cc9f0';
+
+                particlesContainer.appendChild(sparkle);
+
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
